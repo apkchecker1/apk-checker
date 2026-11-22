@@ -1,0 +1,48 @@
+name: APK security assessment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APK_PATH: app/build/outputs/apk/release/app-release.apk
+      SCAN_TYPE: quick       # quick, deep or advanced
+      FAIL_ON: high          # critical, high, medium or low
+      BASE_URL: https://apk-checker.com
+      APK_CHECKER_API_KEY: ${{ secrets.APK_CHECKER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      # Add your Android build steps here.
+      - name: Submit APK
+        id: submit
+        run: |
+          code=$(curl -sS -o response.json -w '%{http_code}' "$BASE_URL/api/scans" \
+            -H "X-API-Key: $APK_CHECKER_API_KEY" \
+            -F "file=@$APK_PATH" \
+            --form-string "scan_type=$SCAN_TYPE" \
+            --form-string "accept_tos=true" \
+            --form-string "authorized=true")
+          if [ "$code" != "200" ]; then echo "Submission failed with HTTP $code"; exit 1; fi
+          echo "id=$(jq -er .id response.json)" >> "$GITHUB_OUTPUT"
+      - name: Wait for result and apply policy
+        env:
+          SCAN_ID: ${{ steps.submit.outputs.id }}
+        run: |
+          for _ in $(seq 1 110); do
+            code=$(curl -sS -o gate.json -w '%{http_code}' \
+              "$BASE_URL/api/ci/scans/$SCAN_ID/gate?fail_on=$FAIL_ON" \
+              -H "X-API-Key: $APK_CHECKER_API_KEY")
+            if [ "$code" = "200" ] && [ "$(jq -r .done gate.json)" = "true" ]; then
+              jq '{scan_id, status, pass, blocking_findings, counts, risk_score}' gate.json
+              [ "$(jq -r .pass gate.json)" = "true" ] && exit 0
+              echo "Policy failed"; exit 1
+            fi
+            case "$code" in 200|429|502|503|504) sleep 30 ;; *) echo "Gate failed with HTTP $code"; exit 1 ;; esac
+          done
+          echo "Timed out waiting for the assessment"; exit 1

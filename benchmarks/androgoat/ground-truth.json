@@ -1,0 +1,507 @@
+{
+  "application": "AndroGoat",
+  "sha256": "3e6f6b538b82874dd94c0d8cdadd69ba54d49b59d2c7eb055073892e8a4fc0e0",
+  "source": "https://github.com/satishpatnayak/AndroGoat",
+  "items": [
+    {
+      "id": "AG-01",
+      "vulnerability": "Root detection",
+      "component": "RootDetectionActivity",
+      "cwe": null,
+      "masvs_group": "RESILIENCE",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F22",
+        "AG-F51"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-02",
+      "vulnerability": "Emulator detection",
+      "component": "EmulatorDetectionActivity",
+      "cwe": null,
+      "masvs_group": "RESILIENCE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "Partial",
+      "matched_findings": [
+        "AG-F28"
+      ],
+      "note": "Anti-VM signal is app-wide and does not name the component."
+    },
+    {
+      "id": "AG-03",
+      "vulnerability": "Insecure storage: SharedPreferences 1",
+      "component": "InsecureStorageSharedPrefs",
+      "cwe": "CWE-312",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F38",
+        "AG-F52",
+        "AG-F55"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-04",
+      "vulnerability": "Insecure storage: SharedPreferences 2",
+      "component": "InsecureStorageSharedPrefs1Activity",
+      "cwe": "CWE-312",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "FN",
+      "matched_findings": [],
+      "note": "No storage finding references this exercise."
+    },
+    {
+      "id": "AG-05",
+      "vulnerability": "Insecure storage: SQLite",
+      "component": "InsecureStorageSQLiteActivity",
+      "cwe": "CWE-312",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F40"
+      ],
+      "note": "Credential column in an unencrypted database."
+    },
+    {
+      "id": "AG-06",
+      "vulnerability": "Insecure storage: temp files",
+      "component": "InsecureStorageTempActivity",
+      "cwe": "CWE-312",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F15"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-07",
+      "vulnerability": "Insecure storage: external storage",
+      "component": "InsecureStorageSDCardActivity",
+      "cwe": "CWE-312",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F20",
+        "AG-F53"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-08",
+      "vulnerability": "Keyboard cache",
+      "component": "KeyboardCacheActivity",
+      "cwe": "CWE-524",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F31"
+      ],
+      "note": "Low-confidence review finding that names this screen."
+    },
+    {
+      "id": "AG-09",
+      "vulnerability": "Insecure logging",
+      "component": "InsecureLoggingActivity",
+      "cwe": "CWE-532",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F16",
+        "AG-F45"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-10",
+      "vulnerability": "Input validation: XSS",
+      "component": "XSSActivity",
+      "cwe": "CWE-79",
+      "masvs_group": "CODE",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "FN",
+      "matched_findings": [],
+      "note": null
+    },
+    {
+      "id": "AG-11",
+      "vulnerability": "Input validation: SQL injection",
+      "component": "SQLinjectionActivity",
+      "cwe": "CWE-89",
+      "masvs_group": "CODE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F13"
+      ],
+      "note": "Pattern match; injection was not executed."
+    },
+    {
+      "id": "AG-12",
+      "vulnerability": "Input validation: WebView URL",
+      "component": "InputValidationsWebViewURLActivity",
+      "cwe": "CWE-200",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F19"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-13",
+      "vulnerability": "Input validation: QR code XSS",
+      "component": "QRCodeXSSActivity",
+      "cwe": "CWE-79",
+      "masvs_group": "CODE",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "FN",
+      "matched_findings": [],
+      "note": null
+    },
+    {
+      "id": "AG-14",
+      "vulnerability": "Unprotected activity",
+      "component": "AccessControl1ViewActivity",
+      "cwe": "CWE-926",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F08",
+        "AG-F46"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-15",
+      "vulnerability": "Unprotected service",
+      "component": "DownloadInvoiceService",
+      "cwe": "CWE-926",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F10",
+        "AG-F46"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-16",
+      "vulnerability": "Unprotected broadcast receiver",
+      "component": "ShowDataReceiver",
+      "cwe": "CWE-926",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F09",
+        "AG-F46"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-17",
+      "vulnerability": "Unprotected content provider",
+      "component": "ContentProviderActivity",
+      "cwe": "CWE-926",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F11"
+      ],
+      "note": "Not invoked at runtime."
+    },
+    {
+      "id": "AG-18",
+      "vulnerability": "Insecure clipboard use",
+      "component": "ClipboardActivity",
+      "cwe": "CWE-200",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F17",
+        "AG-F54"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-19",
+      "vulnerability": "Hardcoded secret: shopping cart",
+      "component": "HardCodeActivity",
+      "cwe": "CWE-798",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "FN",
+      "matched_findings": [],
+      "note": "No hardcoded-secret finding references this file."
+    },
+    {
+      "id": "AG-20",
+      "vulnerability": "Hardcoded secret: AI",
+      "component": "AIChatActivity",
+      "cwe": "CWE-798",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F14",
+        "AG-F36"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-21",
+      "vulnerability": "Hardcoded secret: cloud service",
+      "component": "CloudServicesActivity",
+      "cwe": "CWE-798",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F14",
+        "AG-F35",
+        "AG-F39"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-22",
+      "vulnerability": "Network: cleartext HTTP",
+      "component": "TrafficActivity",
+      "cwe": "CWE-319",
+      "masvs_group": "NETWORK",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F32",
+        "AG-F48"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-23",
+      "vulnerability": "Network: HTTPS interception",
+      "component": "TrafficActivity",
+      "cwe": "CWE-295",
+      "masvs_group": "NETWORK",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "Partial",
+      "matched_findings": [
+        "AG-F49"
+      ],
+      "note": "Endpoints observed; interception of this exercise is not reported as a weakness."
+    },
+    {
+      "id": "AG-24",
+      "vulnerability": "Certificate pinning: OkHttp3",
+      "component": "TrafficActivity",
+      "cwe": "CWE-295",
+      "masvs_group": "NETWORK",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F23",
+        "AG-F50"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-25",
+      "vulnerability": "Certificate pinning: Network Security Config",
+      "component": "network_security_config.xml",
+      "cwe": "CWE-295",
+      "masvs_group": "NETWORK",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F34",
+        "AG-F50"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-26",
+      "vulnerability": "Network Security Config misconfiguration",
+      "component": "network_security_config.xml",
+      "cwe": "CWE-295",
+      "masvs_group": "NETWORK",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F32",
+        "AG-F33"
+      ],
+      "note": "Cleartext for all domains and trust in user-installed CAs."
+    },
+    {
+      "id": "AG-27",
+      "vulnerability": "Debuggable build",
+      "component": "AndroidManifest.xml",
+      "cwe": "CWE-489",
+      "masvs_group": "CODE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F06"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-28",
+      "vulnerability": "allowBackup enabled",
+      "component": "AndroidManifest.xml",
+      "cwe": "CWE-530",
+      "masvs_group": "STORAGE",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F07"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-29",
+      "vulnerability": "Custom URL scheme",
+      "component": "AccessControl1ViewActivity",
+      "cwe": "CWE-939",
+      "masvs_group": "PLATFORM",
+      "expected": true,
+      "detected": true,
+      "verification": "Static",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F29"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-30",
+      "vulnerability": "Broken cryptography",
+      "component": "AccessControlIssue1Activity",
+      "cwe": "CWE-327",
+      "masvs_group": "CRYPTO",
+      "expected": true,
+      "detected": true,
+      "verification": "Dynamic",
+      "result": "TP",
+      "matched_findings": [
+        "AG-F18",
+        "AG-F47"
+      ],
+      "note": null
+    },
+    {
+      "id": "AG-31",
+      "vulnerability": "Firebase misconfiguration",
+      "component": "CloudServicesActivity",
+      "cwe": "CWE-284",
+      "masvs_group": "STORAGE",
+      "expected": false,
+      "detected": false,
+      "verification": "None",
+      "result": "Unverified",
+      "matched_findings": [],
+      "note": "No Firebase URL found in this build's DEX or resources, so presence is unconfirmed."
+    },
+    {
+      "id": "AG-32",
+      "vulnerability": "Binary patching",
+      "component": "BinaryPatchingActivity",
+      "cwe": null,
+      "masvs_group": "RESILIENCE",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "Out of Scope",
+      "matched_findings": [],
+      "note": "Requires manual testing."
+    },
+    {
+      "id": "AG-33",
+      "vulnerability": "Biometric authentication",
+      "component": "BioMetricAuthActivity",
+      "cwe": "CWE-287",
+      "masvs_group": "AUTH",
+      "expected": true,
+      "detected": false,
+      "verification": "None",
+      "result": "Out of Scope",
+      "matched_findings": [
+        "AG-F42"
+      ],
+      "note": "Scope was fixed before this run. A related static finding exists but is not counted."
+    }
+  ]
+}
