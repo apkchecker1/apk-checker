@@ -42,18 +42,16 @@ AI explains findings in the report. It does not decide whether a finding is conf
 
 `confirmed` does not always mean exploited. See [Verification process](docs/verification-process.md).
 
-## Benchmark: AndroGoat
+## Benchmarks
 
-Results come from one assessment run on 2026-11-22 (UTC) of the then-current platform version and were reviewed by one reviewer. They have not been independently replicated.
+| Benchmark | Strict | Counting partial | Notes |
+|---|---:|---:|---|
+| [Independent holdout](benchmarks/holdout-2026-11-24/README.md) (5 apps, 71 vulns) | **42%** | 72% | Apps never used for tuning; also found false positives on 3 control apps |
+| [OWASP MAS + MASTG demos](benchmarks/owasp-mas/README.md), holdout set, 2026-11-26 | **48.0%** | 65.9% | 121 runs, matchers frozen before results |
+| OWASP MAS + MASTG demos, all items, after round 2 (2026-11-27) | 71.0% | 87.4% | Rules improved on this corpus: regression result, not accuracy |
+| [AndroGoat](benchmarks/androgoat/comparison.md), 2026-11-22 | 80.0% recall | 86.7% recall | 95.7% precision; one app, one reviewer |
 
-| Metric | Result | Counting unit |
-|---|---:|---|
-| Recall, strict | **80.0%** (24/30) | Published vulnerabilities |
-| Recall, counting partial matches | 86.7% (26/30) | Published vulnerabilities |
-| Precision | **95.7%** (44/46) | Reported findings |
-| Precision, if all inconclusive findings are wrong | 91.7% (44/48) | Reported findings |
-
-The run missed 4 scored vulnerabilities and produced 2 false positives. Full details: [AndroGoat comparison](benchmarks/androgoat/comparison.md).
+The numbers in bold are the fair estimates of accuracy. None of these results has been independently replicated. See [all benchmarks](benchmarks/README.md).
 
 ## Documentation
 
